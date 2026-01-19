@@ -25,7 +25,30 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          <div class="participants">
+            <strong>Participants:</strong>
+            <ul class="participants-list" style="list-style: disc; padding-left: 1.25rem; margin-top: 0.25rem;"></ul>
+          </div>
         `;
+
+        // Populate participants list (beautifully)
+        const participantsListEl = activityCard.querySelector(".participants-list");
+        if (Array.isArray(details.participants) && details.participants.length > 0) {
+          details.participants.forEach((participant) => {
+            const li = document.createElement("li");
+            li.className = "participant-item";
+            li.textContent = participant;
+            li.style.marginBottom = "4px";
+            li.style.color = "#333";
+            participantsListEl.appendChild(li);
+          });
+        } else {
+          const li = document.createElement("li");
+          li.textContent = "No participants yet";
+          li.style.fontStyle = "italic";
+          li.style.color = "#666";
+          participantsListEl.appendChild(li);
+        }
 
         activitiesList.appendChild(activityCard);
 
